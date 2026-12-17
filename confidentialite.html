@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trekalp – Politique de confidentialité / Privacy policy</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:0 auto;padding:24px 20px 60px;line-height:1.55;color:#1c2b33;background:#fff}
+  h1{color:#0f3b4c;font-size:1.6em;margin-bottom:.2em}
+  h2{color:#0f3b4c;font-size:1.15em;margin-top:1.8em}
+  .date{color:#5b6b73;font-size:.9em}
+  nav a{margin-right:1em;color:#0f3b4c}
+  hr{border:none;border-top:1px solid #d8e0e4;margin:48px 0}
+  @media (prefers-color-scheme:dark){body{background:#0e1a20;color:#e4ecef}h1,h2,nav a{color:#8fd0e6}.date{color:#9fb0b8}hr{border-top-color:#2a3a42}}
+</style>
+</head>
+<body>
+<nav><a href="#fr">Français</a><a href="#en">English</a></nav>
+
+<section id="fr">
+<h1>Trekalp – Politique de confidentialité</h1>
+<p class="date">Dernière mise à jour : 17 décembre 2026</p>
+
+<p>Trekalp permet aux membres d'un groupe (randonnée, ski, montagne) de voir leurs positions respectives sur une carte. L'app est conçue pour collecter le moins de données possible : il n'y a ni compte, ni serveur Trekalp qui stocke vos données, ni publicité, ni outil d'analyse.</p>
+
+<h2>Données traitées</h2>
+<ul>
+  <li><strong>Position</strong> (latitude, longitude, précision, altitude), <strong>niveau de batterie</strong>, le <strong>prénom ou pseudo</strong> et la <strong>couleur</strong> que vous choisissez, un éventuel <strong>message court</strong> et l'état <strong>SOS</strong>.</li>
+  <li>Ces données ne sont envoyées qu'aux membres de votre groupe, et uniquement quand le partage est activé. Si vous l'autorisez, l'app continue à partager votre position en arrière-plan jusqu'à ce que vous quittiez le groupe ou coupiez le partage.</li>
+</ul>
+
+<h2>Chiffrement et transmission</h2>
+<p>Avant de quitter votre téléphone, chaque position est chiffrée (AES-256-GCM) avec une clé dérivée du code du groupe. Seules les personnes qui connaissent ce code peuvent la lire. Les messages chiffrés transitent par un relais MQTT public (par exemple HiveMQ ou EMQX) : ce relais voit l'adresse IP de votre appareil et des données illisibles pour lui. Il peut conserver le dernier message de chaque membre pour que les personnes qui rejoignent le groupe voient la dernière position connue.</p>
+
+<h2>Cartes</h2>
+<p>Les fonds de carte sont téléchargés depuis OpenTopoMap, OpenSnowMap et Apple Plans. Comme pour tout site web, ces services reçoivent votre adresse IP et les zones de carte affichées, mais pas votre identité ni les données de votre groupe.</p>
+
+<h2>Stockage sur l'appareil</h2>
+<p>Vos réglages, le code de votre groupe et les traces récentes sont enregistrés uniquement sur votre téléphone. Ils sont supprimés quand vous quittez le groupe ou désinstallez l'app.</p>
+
+<h2>Appels d'urgence</h2>
+<p>Le bouton d'appel d'urgence ouvre l'application Téléphone de votre iPhone. Trekalp ne transmet aucune donnée aux services de secours.</p>
+
+<h2>Partage avec des tiers</h2>
+<p>Aucune donnée n'est vendue, louée ni utilisée à des fins publicitaires. Trekalp n'utilise aucun outil de suivi.</p>
+
+<h2>Version de test (TestFlight)</h2>
+<p>Pendant la phase de test, Apple peut transmettre au développeur les rapports de plantage et les commentaires que vous envoyez via TestFlight, selon la politique de confidentialité d'Apple.</p>
+
+<h2>Vos droits et contact</h2>
+<p>Comme aucune donnée n'est conservée sur un serveur Trekalp, il suffit de quitter le groupe ou de désinstaller l'app pour arrêter tout traitement. Pour toute question : <a href="mailto:appliforma@gmail.com">appliforma@gmail.com</a>.</p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Trekalp – Privacy policy</h1>
+<p class="date">Last updated: 17 December 2026</p>
+
+<p>Trekalp lets the members of a group (hiking, skiing, mountaineering) see each other's location on a map. It is designed to collect as little data as possible: there are no accounts, no Trekalp server that stores your data, no advertising and no analytics.</p>
+
+<h2>Data processed</h2>
+<ul>
+  <li><strong>Location</strong> (latitude, longitude, accuracy, altitude), <strong>battery level</strong>, the <strong>name or nickname</strong> and <strong>colour</strong> you choose, an optional <strong>short message</strong> and your <strong>SOS</strong> status.</li>
+  <li>This data is sent only to the members of your group, and only while sharing is turned on. If you allow it, the app keeps sharing your location in the background until you leave the group or turn sharing off.</li>
+</ul>
+
+<h2>Encryption and transmission</h2>
+<p>Before it leaves your phone, each location update is encrypted (AES-256-GCM) with a key derived from the group code. Only people who know that code can read it. Encrypted messages pass through a public MQTT relay (for example HiveMQ or EMQX): the relay sees your device's IP address and data it cannot read. It may keep each member's latest message so that people joining the group can see the last known position.</p>
+
+<h2>Maps</h2>
+<p>Map tiles are downloaded from OpenTopoMap, OpenSnowMap and Apple Maps. As with any website, these services receive your IP address and the map areas displayed, but not your identity or your group's data.</p>
+
+<h2>Storage on your device</h2>
+<p>Your settings, your group code and recent tracks are stored only on your phone. They are deleted when you leave the group or uninstall the app.</p>
+
+<h2>Emergency calls</h2>
+<p>The emergency call button opens your iPhone's Phone app. Trekalp does not send any data to rescue services.</p>
+
+<h2>Sharing with third parties</h2>
+<p>No data is sold, rented or used for advertising. Trekalp uses no tracking tools.</p>
+
+<h2>Beta version (TestFlight)</h2>
+<p>During testing, Apple may share crash reports and the feedback you send through TestFlight with the developer, under Apple's own privacy policy.</p>
+
+<h2>Your rights and contact</h2>
+<p>Since no data is kept on a Trekalp server, leaving the group or uninstalling the app stops all processing. Questions: <a href="mailto:appliforma@gmail.com">appliforma@gmail.com</a>.</p>
+</section>
+</body>
+</html>
