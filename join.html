@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Rejoindre un groupe Trekalp</title>
+<meta property="og:title" content="Rejoindre un groupe sur Trekalp">
+<meta property="og:description" content="Votre groupe, en direct sur la carte. Touchez le lien pour rejoindre le groupe.">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;color:#1c2b33;background:#f6f8f4;line-height:1.5}
+  header{background:#0f3b4c;color:#fff;padding:40px 20px 72px;text-align:center}
+  header h1{font-size:2.2em;margin:0;letter-spacing:.02em}
+  header p{margin:.3em 0 0;opacity:.9}
+  main{max-width:520px;margin:-48px auto 0;padding:0 16px 40px}
+  .card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);margin-bottom:16px}
+  h2{font-size:1.25em;margin:0 0 .4em;color:#0f3b4c}
+  .group{font-size:1.5em;font-weight:800;margin:.1em 0 .6em}
+  .btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px 16px;font-size:1.05em;font-weight:800;text-decoration:none;cursor:pointer;margin-top:10px;font-family:inherit}
+  .primary{background:#ff5a36;color:#fff}
+  .secondary{background:#fff;color:#0f3b4c;border:2px solid #0f3b4c}
+  .code{font-size:1.35em;font-weight:800;letter-spacing:.06em;text-align:center;background:#f1f4f2;border-radius:12px;padding:14px 8px;margin:12px 0 0;word-break:break-all;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+  .muted{color:#5b6d73;font-size:.92em}
+  ol{padding-left:1.3em;margin:.4em 0 0}
+  li{margin:.35em 0}
+  .err{color:#d7263d;font-weight:700}
+  .lang{text-align:center;margin-top:8px}
+  .lang button{background:none;border:0;color:#0f3b4c;font-weight:700;font-size:1em;cursor:pointer;padding:10px}
+  footer{text-align:center;padding:8px 20px 32px}
+  footer a{color:#0f3b4c}
+  @media (prefers-color-scheme:dark){
+    body{background:#0b1a20;color:#e8eef0}.card{background:#13262e;box-shadow:none}h2{color:#8fd0e6}
+    .code{background:#0f2129}.muted{color:#93a7ad}.secondary{background:#13262e;color:#e8eef0;border-color:#8fd0e6}
+    .lang button,footer a{color:#8fd0e6}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trekalp</h1>
+  <p data-t="tagline">Votre groupe, en direct sur la carte.</p>
+</header>
+<main>
+  <div class="card" id="ok" hidden>
+    <h2 data-t="invited">Vous êtes invité dans le groupe</h2>
+    <div class="group" id="gname"></div>
+    <a class="btn primary" id="open" href="#" data-t="open">Ouvrir dans Trekalp</a>
+    <p class="muted" data-t="openHint">Si l'app est installée, elle s'ouvre et vous fait entrer dans le groupe.</p>
+  </div>
+
+  <div class="card" id="install" hidden>
+    <h2 data-t="noApp">Pas encore l'app ?</h2>
+    <ol>
+      <li data-t="step1">Installez Trekalp avec TestFlight (version de test d'Apple) :</li>
+    </ol>
+    <a class="btn secondary" href="https://testflight.apple.com/join/a3gjsbYP" data-t="getApp">Installer Trekalp (iPhone)</a>
+    <ol start="2">
+      <li data-t="step2">Revenez sur cette page et touchez « Ouvrir dans Trekalp ».</li>
+      <li data-t="step3">Ou ouvrez l'app, choisissez « Rejoindre » et collez le code ci-dessous.</li>
+    </ol>
+    <div class="code" id="code"></div>
+    <button class="btn secondary" id="copy" data-t="copy">Copier le code</button>
+  </div>
+
+  <div class="card" id="bad" hidden>
+    <h2 class="err" id="badTitle"></h2>
+    <p id="badText"></p>
+    <a class="btn secondary" href="https://testflight.apple.com/join/a3gjsbYP" data-t="getApp">Installer Trekalp (iPhone)</a>
+  </div>
+
+  <div class="lang"><button id="lang"></button></div>
+</main>
+<footer><a href="/" data-t="about">Découvrir Trekalp</a> · <a href="/confidentialite.html" data-t="privacy">Confidentialité</a></footer>
+
+<script>
+(function () {
+  var T = {
+    fr: {
+      tagline: 'Votre groupe, en direct sur la carte.', invited: 'Vous êtes invité dans le groupe', open: 'Ouvrir dans Trekalp',
+      openHint: "Si l'app est installée, elle s'ouvre et vous fait entrer dans le groupe.", noApp: "Pas encore l'app ?",
+      step1: 'Installez Trekalp avec TestFlight (version de test d’Apple) :', getApp: 'Installer Trekalp (iPhone)',
+      step2: 'Revenez sur cette page et touchez « Ouvrir dans Trekalp ».',
+      step3: "Ou ouvrez l'app, choisissez « Rejoindre » et collez le code ci-dessous.",
+      copy: 'Copier le code', copied: 'Code copié ✓', about: 'Découvrir Trekalp', privacy: 'Confidentialité', other: 'English',
+      badTitle: 'Lien incomplet', badText: "Ce lien d'invitation ne contient pas de code de groupe valide. Demandez un nouveau lien à la personne qui vous a invité.",
+      expTitle: 'Lien expiré', expText: "Ce lien d'invitation n'est plus valable. Demandez un nouveau lien à la personne qui vous a invité.",
+      group: 'Groupe Trekalp'
+    },
+    en: {
+      tagline: 'Your group, live on the map.', invited: "You're invited to join the group", open: 'Open in Trekalp',
+      openHint: 'If the app is installed, it opens and takes you into the group.', noApp: "Don't have the app yet?",
+      step1: "Install Trekalp with TestFlight (Apple's beta app):", getApp: 'Install Trekalp (iPhone)',
+      step2: 'Come back to this page and tap "Open in Trekalp".',
+      step3: 'Or open the app, choose "Join" and paste the code below.',
+      copy: 'Copy the code', copied: 'Code copied ✓', about: 'About Trekalp', privacy: 'Privacy', other: 'Français',
+      badTitle: 'Incomplete link', badText: "This invite link doesn't contain a valid group code. Ask the person who invited you for a new link.",
+      expTitle: 'Link expired', expText: 'This invite link is no longer valid. Ask the person who invited you for a new link.',
+      group: 'Trekalp group'
+    }
+  };
+  var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var lang = (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Paramètres : de préférence dans le fragment (#), qui n'est jamais envoyé au serveur ; sinon dans la requête (?).
+  var raw = location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1);
+  var p = new URLSearchParams(raw);
+  var code = String(p.get('g') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var valid = (code.length === 12 || code.length === 25) && code.split('').every(function (c) { return ALPHA.indexOf(c) >= 0; });
+  var name = String(p.get('n') || '').slice(0, 32);
+  var relay = parseInt(p.get('r') || '0', 10) || 0;
+  var exp = parseInt(p.get('x') || '0', 10) || 0;
+  var expired = exp && Date.now() > exp * 1000;
+  var fmt = code.match(new RegExp('.{1,' + (code.length === 25 ? 5 : 4) + '}', 'g'));
+  var appLink = 'trekalp://join?g=' + code + '&n=' + encodeURIComponent(name) + (relay ? '&r=' + relay : '') + (exp ? '&x=' + exp : '');
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = lang === 'fr' ? 'Rejoindre un groupe Trekalp' : 'Join a Trekalp group';
+    [].forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = t[el.getAttribute('data-t')]; });
+    $('lang').textContent = t.other;
+    $('gname').textContent = name || t.group;
+    if (!valid || expired) {
+      $('bad').hidden = false; $('ok').hidden = true; $('install').hidden = true;
+      $('badTitle').textContent = expired ? t.expTitle : t.badTitle;
+      $('badText').textContent = expired ? t.expText : t.badText;
+      return;
+    }
+    $('ok').hidden = false; $('install').hidden = false;
+    $('code').textContent = fmt ? fmt.join('-') : code;
+    $('open').href = appLink;
+  }
+  $('lang').onclick = function () { lang = lang === 'fr' ? 'en' : 'fr'; render(); };
+  $('copy').onclick = function () {
+    var done = function () { $('copy').textContent = T[lang].copied; setTimeout(function () { $('copy').textContent = T[lang].copy; }, 2500); };
+    var text = fmt ? fmt.join('-') : code;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents($('code')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
+  };
+  render();
+  // Pas d'ouverture automatique : sans l'app, Safari afficherait une erreur. Avec les liens universels,
+  // l'app s'ouvre d'elle-même avant même cette page.
+})();
+</script>
+</body>
+</html>

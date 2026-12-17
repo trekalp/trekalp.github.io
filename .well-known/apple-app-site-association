@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["UQ6RJW78HQ.ch.trekalp.app"],
+        "appID": "UQ6RJW78HQ.ch.trekalp.app",
+        "paths": ["/join", "/join/*", "/join.html"],
+        "components": [
+          { "/": "/join", "comment": "Invitation dans un groupe" },
+          { "/": "/join/*" },
+          { "/": "/join.html" }
+        ]
+      }
+    ]
+  }
+}
