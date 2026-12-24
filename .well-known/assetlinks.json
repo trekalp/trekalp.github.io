@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ch.trekalp.app",
+      "sha256_cert_fingerprints": ["B7:90:38:D5:25:12:9D:C6:C6:44:EE:5D:E2:C5:5A:27:FA:3C:5A:C6:18:6C:EB:97:AF:28:95:E0:66:A6:93:8C"]
+    }
+  }
+]

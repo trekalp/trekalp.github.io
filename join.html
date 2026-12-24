@@ -16,6 +16,7 @@
   header p{margin:.3em 0 0;opacity:.9}
   main{max-width:520px;margin:-48px auto 0;padding:0 16px 40px}
   .card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);margin-bottom:16px}
+  [hidden]{display:none!important}
   h2{font-size:1.25em;margin:0 0 .4em;color:#0f3b4c}
   .group{font-size:1.5em;font-weight:800;margin:.1em 0 .6em}
   .btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px 16px;font-size:1.05em;font-weight:800;text-decoration:none;cursor:pointer;margin-top:10px;font-family:inherit}
@@ -53,9 +54,10 @@
   <div class="card" id="install" hidden>
     <h2 data-t="noApp">Pas encore l'app ?</h2>
     <ol>
-      <li data-t="step1">Installez Trekalp avec TestFlight (version de test d'Apple) :</li>
+      <li data-t="step1">Installez Trekalp sur votre téléphone :</li>
     </ol>
-    <a class="btn secondary" href="https://testflight.apple.com/join/a3gjsbYP" data-t="getApp">Installer Trekalp (iPhone)</a>
+    <a class="btn secondary ios" href="https://testflight.apple.com/join/a3gjsbYP" data-t="getApp">Installer Trekalp (iPhone)</a>
+    <a class="btn secondary droid" href="/android" data-t="getAndroid">Installer Trekalp (Android)</a>
     <ol start="2">
       <li data-t="step2">Revenez sur cette page et touchez « Ouvrir dans Trekalp ».</li>
       <li data-t="step3">Ou ouvrez l'app, choisissez « Rejoindre » et collez le code ci-dessous.</li>
@@ -67,7 +69,8 @@
   <div class="card" id="bad" hidden>
     <h2 class="err" id="badTitle"></h2>
     <p id="badText"></p>
-    <a class="btn secondary" href="https://testflight.apple.com/join/a3gjsbYP" data-t="getApp">Installer Trekalp (iPhone)</a>
+    <a class="btn secondary ios" href="https://testflight.apple.com/join/a3gjsbYP" data-t="getApp">Installer Trekalp (iPhone)</a>
+    <a class="btn secondary droid" href="/android" data-t="getAndroid">Installer Trekalp (Android)</a>
   </div>
 
   <div class="lang"><button id="lang"></button></div>
@@ -80,7 +83,7 @@
     fr: {
       tagline: 'Votre groupe, en direct sur la carte.', invited: 'Vous êtes invité dans le groupe', open: 'Ouvrir dans Trekalp',
       openHint: "Si l'app est installée, elle s'ouvre et vous fait entrer dans le groupe.", noApp: "Pas encore l'app ?",
-      step1: 'Installez Trekalp avec TestFlight (version de test d’Apple) :', getApp: 'Installer Trekalp (iPhone)',
+      step1: 'Installez Trekalp sur votre téléphone :', getApp: 'Installer Trekalp (iPhone)', getAndroid: 'Installer Trekalp (Android)',
       step2: 'Revenez sur cette page et touchez « Ouvrir dans Trekalp ».',
       step3: "Ou ouvrez l'app, choisissez « Rejoindre » et collez le code ci-dessous.",
       copy: 'Copier le code', copied: 'Code copié ✓', about: 'Découvrir Trekalp', privacy: 'Confidentialité', other: 'English',
@@ -91,7 +94,7 @@
     en: {
       tagline: 'Your group, live on the map.', invited: "You're invited to join the group", open: 'Open in Trekalp',
       openHint: 'If the app is installed, it opens and takes you into the group.', noApp: "Don't have the app yet?",
-      step1: "Install Trekalp with TestFlight (Apple's beta app):", getApp: 'Install Trekalp (iPhone)',
+      step1: 'Install Trekalp on your phone:', getApp: 'Install Trekalp (iPhone)', getAndroid: 'Install Trekalp (Android)',
       step2: 'Come back to this page and tap "Open in Trekalp".',
       step3: 'Or open the app, choose "Join" and paste the code below.',
       copy: 'Copy the code', copied: 'Code copied ✓', about: 'About Trekalp', privacy: 'Privacy', other: 'Français',
@@ -102,6 +105,9 @@
   };
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var lang = (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  // Sur un téléphone, seul le bouton utile est affiché ; sur ordinateur, les deux.
+  var ua = navigator.userAgent, hide = /Android/i.test(ua) ? '.ios' : /iPhone|iPad|iPod/i.test(ua) ? '.droid' : null;
+  if (hide) [].forEach.call(document.querySelectorAll(hide), function (el) { el.hidden = true; });
   var $ = function (id) { return document.getElementById(id); };
 
   // Paramètres : de préférence dans le fragment (#), qui n'est jamais envoyé au serveur ; sinon dans la requête (?).
