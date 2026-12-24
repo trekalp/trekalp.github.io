@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Trekalp sur Android</title>
+<meta property="og:title" content="Installer Trekalp sur Android">
+<meta property="og:description" content="Votre groupe, en direct sur la carte. Téléchargez l'app et suivez les étapes.">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Segoe UI",Roboto,sans-serif;margin:0;color:#1c2b33;background:#f6f8f4;line-height:1.5}
+  header{background:#0f3b4c;color:#fff;padding:36px 20px;text-align:center}
+  header h1{font-size:1.8em;margin:0}
+  header p{margin:.3em 0 0;opacity:.9}
+  main{max-width:560px;margin:0 auto;padding:20px 18px 32px}
+  h2{font-size:1.2em;margin:1.6em 0 .3em;color:#0f3b4c}
+  .btn{display:block;text-align:center;border-radius:12px;padding:16px;font-size:1.1em;font-weight:800;text-decoration:none;background:#ff5a36;color:#fff}
+  .muted{color:#5b6d73;font-size:.92em}
+  ol{padding-left:1.4em;margin:.4em 0}
+  li{margin:.55em 0}
+  .lang{display:block;margin:20px auto 0;background:none;border:0;color:#0f3b4c;font:inherit;font-weight:700;cursor:pointer;padding:10px}
+  footer{text-align:center;padding:0 20px 32px}
+  a{color:#0f3b4c}
+  a.btn{color:#fff}
+  html[lang=fr] .en,html[lang=en] .fr{display:none}
+  @media (prefers-color-scheme:dark){body{background:#0b1a20;color:#e8eef0}h2,a,.lang{color:#8fd0e6}.muted{color:#93a7ad}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trekalp <span class="fr">pour</span><span class="en">for</span> Android</h1>
+  <p class="fr">Votre groupe, en direct sur la carte.</p>
+  <p class="en">Your group, live on the map.</p>
+</header>
+<main>
+  <a class="btn" href="https://expo.dev/artifacts/eas/F6NmKx1wDmYwQaYa4wBGC8XO1FKjqoYZBDVqAIo9aBA.apk"><span class="fr">Télécharger Trekalp</span><span class="en">Download Trekalp</span></a>
+  <p class="muted fr">Version de test, pour Android 8 ou plus récent. Ouvrez cette page sur le téléphone Android.</p>
+  <p class="muted en">Test version, for Android 8 or later. Open this page on the Android phone.</p>
+
+  <div class="fr">
+    <h2>Installer l'app</h2>
+    <ol>
+      <li>Touchez «&nbsp;Télécharger Trekalp&nbsp;». Si le navigateur demande une confirmation, acceptez le téléchargement.</li>
+      <li>Ouvrez le fichier téléchargé (il finit par <b>.apk</b>) depuis la notification ou le dossier Téléchargements.</li>
+      <li>Android demande d'autoriser les installations depuis votre navigateur : touchez «&nbsp;Paramètres&nbsp;», activez l'autorisation, puis revenez en arrière.</li>
+      <li>Touchez «&nbsp;Installer&nbsp;». Si Google Play Protect propose d'analyser l'app, acceptez l'analyse.</li>
+    </ol>
+    <h2>Au premier lancement</h2>
+    <ol>
+      <li>Entrez votre prénom, puis créez un groupe ou rejoignez-en un avec un lien, un QR code ou un code.</li>
+      <li>Pour la position, choisissez «&nbsp;Exacte&nbsp;» et «&nbsp;Lorsque vous utilisez l'appli&nbsp;».</li>
+      <li>Autorisez les notifications, pour recevoir les alertes SOS.</li>
+    </ol>
+    <h2>Pour partager écran verrouillé</h2>
+    <p>Une notification Trekalp reste affichée pendant le partage. Certains téléphones (Samsung, Xiaomi, Oppo…) coupent les apps pour économiser la batterie : dans Paramètres &gt; Applications &gt; Trekalp &gt; Batterie, choisissez «&nbsp;Sans restriction&nbsp;».</p>
+    <h2>Mettre à jour</h2>
+    <p>L'app ne se met pas à jour toute seule. Revenez sur cette page et installez la nouvelle version par-dessus : vos groupes sont conservés.</p>
+  </div>
+
+  <div class="en">
+    <h2>Install the app</h2>
+    <ol>
+      <li>Tap "Download Trekalp". If the browser asks for confirmation, accept the download.</li>
+      <li>Open the downloaded file (it ends in <b>.apk</b>) from the notification or the Downloads folder.</li>
+      <li>Android asks you to allow installs from your browser: tap "Settings", turn the permission on, then go back.</li>
+      <li>Tap "Install". If Google Play Protect offers to scan the app, accept the scan.</li>
+    </ol>
+    <h2>First launch</h2>
+    <ol>
+      <li>Enter your first name, then create a group or join one with a link, a QR code or a code.</li>
+      <li>For location, choose "Precise" and "While using the app".</li>
+      <li>Allow notifications, so you receive SOS alerts.</li>
+    </ol>
+    <h2>Sharing with the screen locked</h2>
+    <p>A Trekalp notification stays visible while you share. Some phones (Samsung, Xiaomi, Oppo…) stop apps to save battery: in Settings &gt; Apps &gt; Trekalp &gt; Battery, choose "Unrestricted".</p>
+    <h2>Updating</h2>
+    <p>The app does not update by itself. Come back to this page and install the new version over the old one: your groups are kept.</p>
+  </div>
+  <button class="lang" id="lang"></button>
+</main>
+<footer><a href="/"><span class="fr">Découvrir Trekalp</span><span class="en">About Trekalp</span></a> · <a href="/confidentialite.html"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></footer>
+<script>
+(function () {
+  var b = document.getElementById('lang'), h = document.documentElement;
+  function set(l) {
+    h.lang = l; b.textContent = l === 'fr' ? 'English' : 'Français';
+    document.title = l === 'fr' ? 'Installer Trekalp sur Android' : 'Install Trekalp on Android';
+  }
+  b.onclick = function () { set(h.lang === 'fr' ? 'en' : 'fr'); };
+  set((navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+})();
+</script>
+</body>
+</html>
